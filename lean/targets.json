@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142059-2802-UniformLinearAbelianCayleyHostsForTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a constant $c$ such that, for every integer $n\\ge 1$ and every tree $T$ on $n$ vertices, $\\eta(T)\\le cn$?",
+          "title": "Fokam Souop and Bitjoka’s question on linear abelian Cayley hosts for trees",
+          "value": "This asks whether the least order of an abelian Cayley host that realizes a finite tree as an induced subgraph grows at most linearly with the number of vertices, with one constant for all trees."
+        },
+        "zh": {
+          "statement": "是否存在常数 $c$，使得对每个整数 $n\\ge 1$ 及每棵有 $n$ 个顶点的树 $T$，均有 $\\eta(T)\\le cn$？",
+          "title": "Fokam Souop 与 Bitjoka 关于树的阿贝尔凯莱宿主线性上界的问题",
+          "value": "此问考察有限树作为诱导子图嵌入阿贝尔凯莱图所需的最小宿主阶是否至多随顶点数线性增长，其中同一个常数须适用于所有有限树。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section One, Question One dot Two, page two of the first arXiv version. Definition One dot One appears on page one and the host conventions appear in Section Two on page three.",
+        "path": "README.md",
+        "prior_credit": "László Babai and Vera T. Sós raised the historical tree problem in their 1985 paper. Rigobert Fokam Souop and Laurent Bitjoka posed its abelian existence version in 2026 and proved in Corollary Six dot Ten that any uniform constant must be at least three.",
+        "revision": "30762b42e6250a6eed4829301808fbb8ec39246f",
+        "sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9"
+      },
+      "state": "preparing",
+      "target_digest": "a6766480da76ba6fc254fae48fa0631421c37fe96a2b6d916955050126ce033f"
+    }
+  }
 }
