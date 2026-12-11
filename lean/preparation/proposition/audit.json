@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton tree is included and forces an admissible constant to be at least one. The corollary gives a stronger necessary bound.",
+      "clause": "uniform-quantifier",
+      "conclusion": "Every such tree has a host with order at most the same constant times its vertex count.",
+      "definitions": "If the paper takes the constant to be real, increasing it to a natural number preserves the bound on every positive vertex count.",
+      "dependencies": "The explicit witness formulation uses the minimum from Definition One dot One and the additive conventions in Section Two.",
+      "hypotheses": "The premises restrict the universal inputs to positive vertex counts and trees on those vertex types.",
+      "nonvacuity": "The universal quantifier ranges over concrete examples, including paths of every positive order and finite stars.",
+      "quantifiers": "One constant is chosen before the vertex count and tree. The host group is chosen after both universal quantifiers.",
+      "scope_and_credit": "This is the affirmative proposition asked in Question One dot Two by Fokam Souop and Bitjoka. The historical setting quantified over sufficiently large groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonempty tree convention includes one vertex and excludes the empty graph. There is no upper bound on the vertex count.",
+      "clause": "finite-tree-domain",
+      "conclusion": "Relabeling by a bijection to the finite ordinal preserves the tree property and transports any induced host witness.",
+      "definitions": "Mathlib simple graphs and its tree predicate encode simple adjacency, connectedness, and acyclicity on the labeled vertex set.",
+      "dependencies": "The representation uses Mathlib finite ordinals and simple graphs, and invariance of the tree predicate under relabeling.",
+      "hypotheses": "Positivity and the tree predicate apply to the input graph. Every degree and tree shape consistent with those premises is allowed.",
+      "nonvacuity": "The graph consisting of one vertex is a tree. Paths show that the domain is unbounded in order.",
+      "quantifiers": "The target covers each positive natural vertex count and each tree on its finite ordinal vertex type.",
+      "scope_and_credit": "This is the domain of Question One dot Two. The diameter four question in Section Nine asks for exact values on a restricted class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group is allowed. The group may be noncyclic, and the connection set need not generate it.",
+      "clause": "finite-host-and-minimum",
+      "conclusion": "A host within the bound gives a minimum within it. In the other direction an attained minimum within the bound supplies the host.",
+      "definitions": "The finite type cardinality is the host order. The paper minimizes over abelian groups and admissible connection sets and embeddings.",
+      "dependencies": "Definition One dot One supplies existence. Well ordering of natural numbers and finite relabeling give the witness formulation.",
+      "hypotheses": "The group must be finite and commutative. A finite group can transport its operations to a finite ordinal of the same cardinality.",
+      "nonvacuity": "The paper states that every finite simple graph has a host. The nonempty set of natural host orders therefore has a least member.",
+      "quantifiers": "For each tree the target chooses one finite additive commutative group independently of the choices for other trees.",
+      "scope_and_credit": "This is the existential abelian minimum of Fokam Souop and Bitjoka. The 1985 result is the antecedent in the universal group setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty connection set satisfies the conditions. The target imposes no generation or host connectivity premise.",
+      "clause": "connection-set",
+      "conclusion": "The two conditions give the permitted connection sets of finite simple additive abelian Cayley graphs in the paper.",
+      "definitions": "A subset is symmetric exactly when membership is preserved by negation, because negation is an involution.",
+      "dependencies": "Section Two specifies the additive difference convention. The involution of negation comes from the group operations.",
+      "hypotheses": "The set omits the additive identity for looplessness. Closure under negation makes adjacency symmetric.",
+      "nonvacuity": "The singleton tree has a concrete witness given by the trivial group and the empty connection set.",
+      "quantifiers": "The set may vary with the chosen tree and group. Closure under negation is universal over the members of the set.",
+      "scope_and_credit": "These are the authors’ conventions on page three. The conventions apply to the open question and to the paper’s exact results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no distinct vertex pairs for the singleton. Injectivity and the exclusion of the host identity still apply.",
+      "clause": "induced-embedding",
+      "conclusion": "The biconditional preserves both edges and nonedges among distinct vertices, so the image is an induced copy.",
+      "definitions": "The input is simple graph adjacency. Membership of the difference of the two images in the set gives host adjacency.",
+      "dependencies": "Definition One dot One supplies the induced embedding criterion. Section Two supplies its adjacency by differences.",
+      "hypotheses": "The embedding must be globally injective. The adjacency test concerns distinct input vertices.",
+      "nonvacuity": "An input edge requires a difference in the connection set. A nonedge on distinct vertices excludes that difference.",
+      "quantifiers": "The map is existential after the input tree and host group. Its adjacency equivalence is universal over distinct pairs.",
+      "scope_and_credit": "The equivalence is the 2026 authors’ induced embedding definition, with the map allowed to depend on the tree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group with the empty connection set hosts the one vertex tree. An edgeless host of larger order also hosts it.",
+      "clause": "empty-set-and-disconnected-hosts",
+      "conclusion": "The witness can use a disconnected host or empty connection set whenever the required induced copy exists.",
+      "definitions": "The entire group is the host vertex set. The induced copy only occupies the image of the injection.",
+      "dependencies": "Section Two permits both conventions. The adjacency equivalence and injectivity impose precisely the required constraints.",
+      "hypotheses": "Connectedness applies to the input tree. No generation or connectedness condition is imposed on the host.",
+      "nonvacuity": "For larger trees the required input edges still have to occur in the image, so permitting empty connection sets does not trivialize the bound.",
+      "quantifiers": "For each tree, the conclusion allows any witnessing connection set and map satisfying the listed conditions.",
+      "scope_and_credit": "The conventions come from page three of the original paper and apply throughout Question One dot Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d492544d88b6c48791bf757d0c4ed92c68269207b3996d4b9cd3570f5ed1b8a5",
+  "repository": "lean4human/L4H-20261211-142059-2802-UniformLinearAbelianCayleyHostsForTrees",
+  "reviewer_operation": "site-review-NOqG8O2jUlKqB8W0dq8NIHuL2SRgCoggPXSKhyHxtnU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question on page two asks for one constant valid for every finite tree, and the authors leave it unsettled. The minimum in Definition One dot One ranges over finite abelian groups and admissible connection sets and is attained in the natural numbers. Section Two supplies the additive adjacency convention and permits an empty connection set and a disconnected host. The frozen proposition includes the same outer quantifier, tree domain, host order bound, set conditions and induced adjacency equivalence. Relabeling finite trees and groups and increasing a real constant to a natural constant preserve the affirmative claim. Section Nine separately poses the diameter four question, the double star arithmetic identity, and the square grid question.",
+  "source_digest": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9",
+  "target_id": "proposition"
+}
