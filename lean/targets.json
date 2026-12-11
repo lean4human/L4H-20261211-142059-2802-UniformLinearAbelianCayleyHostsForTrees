@@ -24,6 +24,30 @@
           "value": "此问考察有限树作为诱导子图嵌入阿贝尔凯莱图所需的最小宿主阶是否至多随顶点数线性增长，其中同一个常数须适用于所有有限树。"
         }
       },
+      "review": {
+        "boundary_cases": "The singleton is included, with the trivial group and empty connection set available. The empty graph is outside the nonempty tree convention. The chosen host can be disconnected.",
+        "correspondence": {
+          "conclusion": "For every such tree a permitted finite abelian host exists with order at most the common constant times its vertex count.",
+          "correspondence": "Relabeling preserves trees and their embeddings. The minimum host order is attained among natural numbers, and increasing a real bound constant to a natural constant preserves the inequalities.",
+          "definitions": "Definition One dot One and Section Two specify a finite additive abelian group, a negation symmetric connection set omitting zero, and an injection preserving and reflecting adjacency.",
+          "hypotheses": "The inputs are nonempty finite trees. The target uses positive natural vertex counts and the tree predicate on finite ordinal vertex sets.",
+          "reviewer": "site-review-NOqG8O2jUlKqB8W0dq8NIHuL2SRgCoggPXSKhyHxtnU",
+          "scope": "The target is the affirmative proposition asked by Fokam Souop and Bitjoka. A negative answer must negate that entire proposition. The paper leaves it open and gives a necessary lower bound on the constant.",
+          "source_statement": "Question One dot Two, on page two of the first arXiv version, asks whether one constant times the vertex count bounds the minimum abelian Cayley host order for every tree."
+        },
+        "dependencies": "The target imports Mathlib for graphs, groups, and finite cardinalities. The audit uses the paper’s minimum and host conventions. Proving or disproving the target is a separate obligation.",
+        "domains": "The order of the input tree is a positive natural number, the graph lives on a finite ordinal, and the host is a finite additive commutative group.",
+        "evidence": {
+          "audit_sha256": "764cc818124960b6e31147d5f31648cce420be1b8fdc066cfd4bab779f0232b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d492544d88b6c48791bf757d0c4ed92c68269207b3996d4b9cd3570f5ed1b8a5"
+        },
+        "nonvacuity": "The domain includes paths of every positive order. Finite hosts exist by the paper’s Sidon set argument, which gives a quadratic bound.",
+        "preparer": "site-publication-30762b42e6250a6eed4829301808fbb8ec39246f",
+        "reviewer": "site-review-NOqG8O2jUlKqB8W0dq8NIHuL2SRgCoggPXSKhyHxtnU",
+        "source_sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9",
+        "target_digest": "a6766480da76ba6fc254fae48fa0631421c37fe96a2b6d916955050126ce033f"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "30762b42e6250a6eed4829301808fbb8ec39246f",
         "sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6766480da76ba6fc254fae48fa0631421c37fe96a2b6d916955050126ce033f"
     }
   }

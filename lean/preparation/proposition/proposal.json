@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a constant $c$ such that, for every integer $n\\ge 1$ and every tree $T$ on $n$ vertices, $\\eta(T)\\le cn$?",
+      "id": "uniform-quantifier",
+      "lean_fragment": "∃ c : ℕ,\n    ∀ (n : ℕ) (T : SimpleGraph (Fin n)), 0 < n → T.IsTree →\n      ∃ (A : Type) (group : AddCommGroup A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tree is a finite connected acyclic simple graph.",
+      "id": "finite-tree-domain",
+      "lean_fragment": "∀ (n : ℕ) (T : SimpleGraph (Fin n)), 0 < n → T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite graph $G$, let $\\eta(G)$ be the least order $|\\Gamma|$ of a finite abelian group $\\Gamma$ for which there are a connection set $S\\subseteq\\Gamma$ and an induced embedding of $G$ into $\\operatorname{Cay}(\\Gamma,S)$.",
+      "id": "finite-host-and-minimum",
+      "lean_fragment": "∃ (A : Type) (group : AddCommGroup A),\n        letI : AddCommGroup A := group\n        Finite A ∧ Nat.card A ≤ c * n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group is written additively, with $S=-S$ and $0\\notin S$.",
+      "id": "connection-set",
+      "lean_fragment": "∃ (S : Set A) (f : Fin n → A),\n            0 ∉ S ∧\n            (∀ s ∈ S, -s ∈ S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The embedding is an injection $f\\colon V(G)\\to\\Gamma$ such that, for every pair of distinct vertices $u,v$, one has $\\{u,v\\}\\in E(G)$ if and only if $f(u)-f(v)\\in S$.",
+      "id": "induced-embedding",
+      "lean_fragment": "Function.Injective f ∧\n            (∀ u v : Fin n, u ≠ v → (T.Adj u v ↔ f u - f v ∈ S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty connection set and disconnected host graphs are allowed.",
+      "id": "empty-set-and-disconnected-hosts",
+      "lean_fragment": "0 ∉ S ∧\n            (∀ s ∈ S, -s ∈ S) ∧\n            Function.Injective f ∧\n            (∀ u v : Fin n, u ≠ v → (T.Adj u v ↔ f u - f v ∈ S))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30762b42e6250a6eed4829301808fbb8ec39246f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the uniform bound by an explicit finite group, a symmetric connection set excluding the identity, and an injection that preserves and reflects adjacency. It makes the positive vertex count and the order of the quantifiers explicit.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka pose the abelian existence question in their 2026 paper and show that any admissible constant is at least three. László Babai and Vera T. Sós provided the 1985 antecedent concerning induced embeddings in Cayley graphs of sufficiently large groups.",
+      "motivation": "The question asks whether one constant bounds the minimum order of an abelian Cayley host in proportion to the number of vertices for every finite tree. The host group may depend on the tree.",
+      "statement": "Does there exist a constant $c$ such that, for every integer $n\\ge 1$ and every tree $T$ on $n$ vertices, $\\eta(T)\\le cn$?",
+      "title": "Fokam Souop and Bitjoka’s question on linear abelian Cayley hosts for trees"
+    },
+    "zh": {
+      "contribution": "形式化用具体的有限交换群、取负封闭且不含零的连接集，以及同时保持并反映邻接的单射表达这一上界。它明确了正顶点数和各个量词的顺序。",
+      "credit": "Rigobert Fokam Souop 与 Laurent Bitjoka 在二〇二六年的论文中提出这一阿贝尔宿主存在性问题，并证明可用的统一常数至少为三。László Babai 与 Vera T. Sós 在一九八五年研究了任意充分大的群的凯莱图中的树诱导嵌入。",
+      "motivation": "这个开放问题考察所有有限树的最小阿贝尔凯莱宿主阶能否由顶点数的同一个常数倍控制。不同的树可以选用不同的宿主群。",
+      "statement": "是否存在常数 $c$，使得对每个整数 $n\\ge 1$ 及每棵有 $n$ 个顶点的树 $T$，均有 $\\eta(T)\\le cn$？",
+      "title": "Fokam Souop 与 Bitjoka 关于树的阿贝尔凯莱宿主线性上界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142059-2802-UniformLinearAbelianCayleyHostsForTrees",
+  "review_scope": {
+    "boundary_cases": "The singleton is included, with the trivial group and empty connection set available. The empty graph is outside the nonempty tree convention. The chosen host can be disconnected.",
+    "correspondence": {
+      "conclusion": "For every such tree a permitted finite abelian host exists with order at most the common constant times its vertex count.",
+      "correspondence": "Relabeling preserves trees and their embeddings. The minimum host order is attained among natural numbers, and increasing a real bound constant to a natural constant preserves the inequalities.",
+      "definitions": "Definition One dot One and Section Two specify a finite additive abelian group, a negation symmetric connection set omitting zero, and an injection preserving and reflecting adjacency.",
+      "hypotheses": "The inputs are nonempty finite trees. The target uses positive natural vertex counts and the tree predicate on finite ordinal vertex sets.",
+      "reviewer": "site-review-NOqG8O2jUlKqB8W0dq8NIHuL2SRgCoggPXSKhyHxtnU",
+      "scope": "The target is the affirmative proposition asked by Fokam Souop and Bitjoka. A negative answer must negate that entire proposition. The paper leaves it open and gives a necessary lower bound on the constant.",
+      "source_statement": "Question One dot Two, on page two of the first arXiv version, asks whether one constant times the vertex count bounds the minimum abelian Cayley host order for every tree."
+    },
+    "dependencies": "The target imports Mathlib for graphs, groups, and finite cardinalities. The audit uses the paper’s minimum and host conventions. Proving or disproving the target is a separate obligation.",
+    "domains": "The order of the input tree is a positive natural number, the graph lives on a finite ordinal, and the host is a finite additive commutative group.",
+    "nonvacuity": "The domain includes paths of every positive order. Finite hosts exist by the paper’s Sidon set argument, which gives a quadratic bound.",
+    "preparer": "site-publication-30762b42e6250a6eed4829301808fbb8ec39246f",
+    "reviewer": "site-review-NOqG8O2jUlKqB8W0dq8NIHuL2SRgCoggPXSKhyHxtnU",
+    "source_sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9",
+    "target_digest": "a6766480da76ba6fc254fae48fa0631421c37fe96a2b6d916955050126ce033f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section One, Question One dot Two, page two of the first arXiv version. Definition One dot One appears on page one and the host conventions appear in Section Two on page three.",
+    "path": "README.md",
+    "prior_credit": "László Babai and Vera T. Sós raised the historical tree problem in their 1985 paper. Rigobert Fokam Souop and Laurent Bitjoka posed its abelian existence version in 2026 and proved in Corollary Six dot Ten that any uniform constant must be at least three.",
+    "revision": "30762b42e6250a6eed4829301808fbb8ec39246f",
+    "sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9"
+  },
+  "source_digest": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9",
+  "sources": {
+    "README.md": {
+      "sha256": "95a6a5191904a50fd209feda933497f4c05312edff369a8dcec3bc9700e60bd9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ,\n    ∀ (n : ℕ) (T : SimpleGraph (Fin n)), 0 < n → T.IsTree →\n      ∃ (A : Type) (group : AddCommGroup A),\n        letI : AddCommGroup A := group\n        Finite A ∧ Nat.card A ≤ c * n ∧\n          ∃ (S : Set A) (f : Fin n → A),\n            0 ∉ S ∧\n            (∀ s ∈ S, -s ∈ S) ∧\n            Function.Injective f ∧\n            (∀ u v : Fin n, u ≠ v → (T.Adj u v ↔ f u - f v ∈ S))\n",
+    "state": "preparing",
+    "target_digest": "a6766480da76ba6fc254fae48fa0631421c37fe96a2b6d916955050126ce033f"
+  },
+  "target_id": "proposition"
+}
